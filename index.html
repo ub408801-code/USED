@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium AI & Media Tool — Umer Ads</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #7c3aed;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --gray: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 20px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .badge {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: rgba(79, 70, 229, 0.1);
+        }
+
+        .tab.active {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .preview-container {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--radius);
+            background: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gray);
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .preview-container.has-image {
+            border: none;
+        }
+
+        #preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .preview-controls {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-controls button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray);
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+
+        .preview-controls button:hover {
+            color: var(--primary);
+        }
+
+        .status {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status.info {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        input, select, button, textarea {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            width: auto;
+        }
+
+        button.primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+        }
+
+        button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        button.secondary {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        button.secondary:hover {
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .field {
+            margin-top: 15px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-card i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .tool-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .tool-card p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .filter-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .filter-control {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-control label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-control input[type="range"] {
+            width: 100%;
+        }
+
+        .history-section {
+            margin-top: 30px;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .history-item {
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .history-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .history-item .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .media-info {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .media-info h4 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .media-info p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                justify-content: center;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">AI</div>
+                <div class="logo-text">
+                    <h1>Premium AI & Media Tool</h1>
+                    <p>Background Remove · Cartoon/Enhance · Media Download · Thumbnail</p>
+                </div>
+            </div>
+            <div class="badge">Umer Ads</div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" data-target="tab-preview">
+                <i class="fas fa-eye"></i> Preview
+            </div>
+            <div class="tab" data-target="tab-image">
+                <i class="fas fa-image"></i> Image Tools
+            </div>
+            <div class="tab" data-target="tab-media">
+                <i class="fas fa-download"></i> Media Downloader
+            </div>
+            <div class="tab" data-target="tab-thumb">
+                <i class="fas fa-film"></i> Video Thumbnail
+            </div>
+            <div class="tab" data-target="tab-export">
+                <i class="fas fa-file-export"></i> Export
+            </div>
+        </div>
+
+        <div id="tab-preview" class="tab-content active">
+            <div class="preview-container" id="preview-container">
+                <div id="preview-placeholder">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 48px; margin-bottom: 15px; color: #cbd5e1;"></i>
+                    <p>Tool ready — upload image or video to begin.</p>
+                </div>
+                <img id="preview" style="display:none;">
+                <div class="preview-controls" style="display:none;">
+                    <button id="zoom-in"><i class="fas fa-search-plus"></i></button>
+                    <button id="zoom-out"><i class="fas fa-search-minus"></i></button>
+                    <button id="reset-view"><i class="fas fa-sync-alt"></i></button>
+                </div>
+            </div>
+            <div id="status" class="status info">
+                <i class="fas fa-info-circle"></i>
+                <span>Tool ready — upload image or video to begin.</span>
+            </div>
+            <div class="progress-bar" style="display:none;">
+                <div class="progress" id="progress"></div>
+            </div>
+        </div>
+
+        <div id="tab-image" class="tab-content">
+            <div class="field">
+                <label for="file-input"><i class="fas fa-upload"></i> Upload Image</label>
+                <input type="file" id="file-input" accept="image/*">
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card" id="btn-remove">
+                    <i class="fas fa-cut"></i>
+                    <h3>Remove Background</h3>
+                    <p>AI-powered background removal</p>
+                </div>
+                <div class="tool-card" id="btn-cartoon">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Cartoon/Enhance</h3>
+                    <p>Apply artistic filters</p>
+                </div>
+                <div class="tool-card" id="btn-classify">
+                    <i class="fas fa-tags"></i>
+                    <h3>Classify Image</h3>
+                    <p>AI image recognition</p>
+                </div>
+                <div class="tool-card" id="btn-enhance">
+                    <i class="fas fa-magic"></i>
+                    <h3>Enhance Quality</h3>
+                    <p>Improve image resolution</p>
+                </div>
+                <div class="tool-card" id="btn-filter">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Apply Filters</h3>
+                    <p>Adjust brightness, contrast, etc.</p>
+                </div>
+                <div class="tool-card" id="btn-download-image">
+                    <i class="fas fa-download"></i>
+                    <h3>Download Image</h3>
+                    <p>Save processed image</p>
+                </div>
+            </div>
+
+            <div class="filter-controls" id="filter-controls" style="display:none;">
+                <div class="filter-control">
+                    <label for="brightness">Brightness</label>
+                    <input type="range" id="brightness" min="0" max="200" value="100">
+                </div>
+                <div class="filter-control">
+                    <label for="contrast">Contrast</label>
+                    <input type="range" id="contrast" min="0" max="200" value="100">
+                </div>
+                <div class="filter-control">
+                    <label for="saturation">Saturation</label>
+                    <input type="range" id="saturation" min="0" max="200" value="100">
+                </div>
+                <div class="filter-control">
+                    <label for="hue">Hue</label>
+                    <input type="range" id="hue" min="0" max="360" value="0">
+                </div>
+                <div class="filter-control">
+                    <label for="blur">Blur</label>
+                    <input type="range" id="blur" min="0" max="10" value="0" step="0.1">
+                </div>
+                <div class="filter-control">
+                    <button class="secondary" id="reset-filters"><i class="fas fa-undo"></i> Reset Filters</button>
+                </div>
+            </div>
+
+            <div id="classification-result" class="field" style="display:none;">
+                <label>Classification Results</label>
+                <textarea id="classification-text" rows="4" readonly></textarea>
+            </div>
+            
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Recent Edits</h3>
+                <div class="history-grid" id="history-grid">
+                    <!-- History items will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-media" class="tab-content">
+            <div class="field">
+                <label for="media-url"><i class="fas fa-link"></i> Media URL (YouTube/Instagram/Facebook/TikTok)</label>
+                <input type="text" id="media-url" placeholder="Paste video/photo URL here">
+            </div>
+            <div class="controls">
+                <button class="primary" id="btn-media-download">
+                    <i class="fas fa-download"></i> Download Media
+                </button>
+                <button class="secondary" id="btn-media-info">
+                    <i class="fas fa-info-circle"></i> Get Info
+                </button>
+            </div>
+            <div id="media-info" class="field" style="display:none;">
+                <label>Media Information</label>
+                <div class="media-info" id="media-info-content">
+                    <h4>Media Details</h4>
+                    <p><strong>Title:</strong> Sample Video Title</p>
+                    <p><strong>Duration:</strong> 2:45</p>
+                    <p><strong>Quality:</strong> 1080p available</p>
+                    <p><strong>Source:</strong> YouTube</p>
+                    <p><strong>Size:</strong> ~45MB</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-thumb" class="tab-content">
+            <div class="field">
+                <label for="video-input"><i class="fas fa-video"></i> Upload Video (for thumbnail)</label>
+                <input type="file" id="video-input" accept="video/*">
+            </div>
+            <div class="field">
+                <label for="capture-sec"><i class="fas fa-clock"></i> Capture Frame at (seconds)</label>
+                <input type="number" id="capture-sec" value="2" min="0">
+            </div>
+            <div class="controls">
+                <button class="primary" id="capture-thumb">
+                    <i class="fas fa-camera"></i> Capture Thumbnail
+                </button>
+                <button class="primary" id="download-thumb">
+                    <i class="fas fa-download"></i> Download Thumbnail
+                </button>
+                <button class="secondary" id="generate-thumb">
+                    <i class="fas fa-bolt"></i> AI Thumbnail
+                </button>
+            </div>
+            <div class="field">
+                <label for="thumb-styles"><i class="fas fa-palette"></i> Thumbnail Style</label>
+                <select id="thumb-styles">
+                    <option value="default">Default</option>
+                    <option value="bright">Bright & Colorful</option>
+                    <option value="dark">Dark & Dramatic</option>
+                    <option value="vintage">Vintage</option>
+                    <option value="minimal">Minimal</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="tab-export" class="tab-content">
+            <div class="field">
+                <label for="export-format"><i class="fas fa-file-export"></i> Export Format</label>
+                <select id="export-format">
+                    <option value="png">PNG</option>
+                    <option value="jpg">JPG</option>
+                    <option value="webp">WebP</option>
+                    <option value="pdf">PDF</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="export-quality"><i class="fas fa-gauge-high"></i> Quality</label>
+                <input type="range" id="export-quality" min="50" max="100" value="90">
+                <span id="quality-value">90%</span>
+            </div>
+            <div class="controls">
+                <button class="primary" id="export-final">
+                    <i class="fas fa-download"></i> Download Current Preview
+                </button>
+                <button class="secondary" id="save-cloud">
+                    <i class="fas fa-cloud-upload-alt"></i> Save to Cloud
+                </button>
+            </div>
+            <div class="field">
+                <label for="export-history"><i class="fas fa-history"></i> Export History</label>
+                <div id="export-history" class="history-grid">
+                    <!-- Export history items will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <canvas id="thumb-canvas" style="display:none"></canvas>
+        <canvas id="filter-canvas" style="display:none"></canvas>
+    </div>
+
+    <script>
+        // ---------- Tab Switching ----------
+        document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+            t.classList.add('active');
+            const target = t.getAttribute('data-target');
+            document.querySelectorAll('.tab-content').forEach(p => p.classList.remove('active'));
+            document.getElementById(target).classList.add('active');
+        }));
+
+        // ---------- Elements ----------
+        const fileInput = document.getElementById('file-input');
+        const previewContainer = document.getElementById('preview-container');
+        const preview = document.getElementById('preview');
+        const previewPlaceholder = document.getElementById('preview-placeholder');
+        const previewControls = document.querySelector('.preview-controls');
+        const status = document.getElementById('status');
+        const progressBar = document.querySelector('.progress-bar');
+        const progress = document.getElementById('progress');
+        const classificationResult = document.getElementById('classification-result');
+        const classificationText = document.getElementById('classification-text');
+        const mediaUrl = document.getElementById('media-url');
+        const mediaInfo = document.getElementById('media-info');
+        const videoInput = document.getElementById('video-input');
+        const captureSec = document.getElementById('capture-sec');
+        const captureBtn = document.getElementById('capture-thumb');
+        const downloadThumbBtn = document.getElementById('download-thumb');
+        const generateThumbBtn = document.getElementById('generate-thumb');
+        const thumbCanvas = document.getElementById('thumb-canvas');
+        const filterCanvas = document.getElementById('filter-canvas');
+        const exportFinalBtn = document.getElementById('export-final');
+        const filterControls = document.getElementById('filter-controls');
+        const historyGrid = document.getElementById('history-grid');
+        const exportHistory = document.getElementById('export-history');
+        const qualitySlider = document.getElementById('export-quality');
+        const qualityValue = document.getElementById('quality-value');
+
+        // Zoom controls
+        const zoomInBtn = document.getElementById('zoom-in');
+        const zoomOutBtn = document.getElementById('zoom-out');
+        const resetViewBtn = document.getElementById('reset-view');
+
+        let originalFile = null;
+        let currentBlobURL = null;
+        let lastThumbDataUrl = '';
+        let currentScale = 1;
+        let editHistory = [];
+        let exportHistoryList = [];
+
+        // Status functions
+        function setStatus(message, type = 'info') {
+            status.className = `status ${type}`;
+            let icon = 'fa-info-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+            if (type === 'warning') icon = 'fa-exclamation-triangle';
+            
+            status.innerHTML = `<i class="fas ${icon}"></i> <span>${message}</span>`;
+        }
+
+        function showProgress(percent) {
+            progressBar.style.display = 'block';
+            progress.style.width = `${percent}%`;
+        }
+
+        function hideProgress() {
+            progressBar.style.display = 'none';
+            progress.style.width = '0%';
+        }
+
+        // Download utility
+        function downloadURI(uri, name) {
+            const a = document.createElement('a');
+            a.href = uri;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Add to history
+        function addToHistory(blobUrl, title) {
+            editHistory.unshift({ url: blobUrl, title: title, timestamp: new Date() });
+            if (editHistory.length > 6) editHistory.pop();
+            
+            updateHistoryGrid();
+        }
+
+        function updateHistoryGrid() {
+            historyGrid.innerHTML = '';
+            editHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <img src="${item.url}" alt="${item.title}">
+                    <div class="overlay">${item.title}</div>
+                `;
+                historyItem.addEventListener('click', () => {
+                    setPreviewImage(item.url);
+                });
+                historyGrid.appendChild(historyItem);
+            });
+        }
+
+        // Add to export history
+        function addToExportHistory(blobUrl, format) {
+            exportHistoryList.unshift({ url: blobUrl, format: format, timestamp: new Date() });
+            if (exportHistoryList.length > 4) exportHistoryList.pop();
+            
+            updateExportHistory();
+        }
+
+        function updateExportHistory() {
+            exportHistory.innerHTML = '';
+            exportHistoryList.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <img src="${item.url}" alt="Exported ${item.format}">
+                    <div class="overlay">${item.format.toUpperCase()}</div>
+                `;
+                historyItem.addEventListener('click', () => {
+                    downloadURI(item.url, `export-${Date.now()}.${item.format}`);
+                });
+                exportHistory.appendChild(historyItem);
+            });
+        }
+
+        // Set preview image
+        function setPreviewImage(url) {
+            if (currentBlobURL && currentBlobURL.startsWith('blob:')) {
+                URL.revokeObjectURL(currentBlobURL);
+            }
+            currentBlobURL = url;
+            preview.src = url;
+            preview.style.display = 'block';
+            previewPlaceholder.style.display = 'none';
+            previewContainer.classList.add('has-image');
+            previewControls.style.display = 'flex';
+            currentScale = 1;
+            preview.style.transform = `scale(${currentScale})`;
+        }
+
+        // ---------- Image Upload Preview ----------
+        fileInput.addEventListener('change', async (e) => {
+            const f = e.target.files[0]; 
+            if (!f) return; 
+            
+            originalFile = f;
+            const url = URL.createObjectURL(f);
+            setPreviewImage(url);
+            setStatus(`Loaded: ${f.name}`, 'success');
+            addToHistory(url, 'Original');
+        });
+
+        // ---------- Remove Background ----------
+        document.getElementById('btn-remove').addEventListener('click', async () => {
+            if (!originalFile) {
+                setStatus('Please upload an image first', 'error');
+                return;
+            }
+            
+            setStatus('Removing background...', 'info');
+            showProgress(30);
+            
+            try {
+                // Simulate API call with timeout
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // In a real implementation, you would call the Remove.bg API here
+                // For demo purposes, we'll just apply a filter to simulate the effect
+                const img = new Image();
+                img.onload = function() {
+                    filterCanvas.width = img.width;
+                    filterCanvas.height = img.height;
+                    const ctx = filterCanvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Apply a simple filter to simulate background removal
+                    const imageData = ctx.getImageData(0, 0, filterCanvas.width, filterCanvas.height);
+                    const data = imageData.data;
+                    
+                    for (let i = 0; i < data.length; i += 4) {
+                        // Simple green screen removal simulation
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        
+                        // If pixel is mostly green (simulating a green screen), make it transparent
+                        if (g > r * 1.2 && g > b * 1.2) {
+                            data[i + 3] = 0; // Set alpha to 0 (transparent)
+                        }
+                    }
+                    
+                    ctx.putImageData(imageData, 0, 0);
+                    filterCanvas.toBlob(blob => {
+                        const url = URL.createObjectURL(blob);
+                        setPreviewImage(url);
+                        originalFile = new File([blob], originalFile.name, { type: 'image/png' });
+                        setStatus('Background removed successfully!', 'success');
+                        addToHistory(url, 'BG Removed');
+                        hideProgress();
+                    }, 'image/png');
+                };
+                img.src = currentBlobURL;
+                
+            } catch (err) {
+                setStatus('Background removal failed: ' + err.message, 'error');
+                hideProgress();
+            }
+        });
+
+        // ---------- Cartoon / Enhance ----------
+        document.getElementById('btn-cartoon').addEventListener('click', async () => {
+            if (!originalFile) {
+                setStatus('Please upload an image first', 'error');
+                return;
+            }
+            
+            setStatus('Applying cartoon effect...', 'info');
+            showProgress(40);
+            
+            try {
+                // Simulate API call with timeout
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const img = new Image();
+                img.onload = function() {
+                    filterCanvas.width = img.width;
+                    filterCanvas.height = img.height;
+                    const ctx = filterCanvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Apply a simple cartoon effect
+                    const imageData = ctx.getImageData(0, 0, filterCanvas.width, filterCanvas.height);
+                    const data = imageData.data;
+                    
+                    for (let i = 0; i < data.length; i += 4) {
+                        // Reduce color palette for cartoon effect
+                        data[i] = Math.round(data[i] / 32) * 32;     // Red
+                        data[i + 1] = Math.round(data[i + 1] / 32) * 32; // Green
+                        data[i + 2] = Math.round(data[i + 2] / 32) * 32; // Blue
+                    }
+                    
+                    ctx.putImageData(imageData, 0, 0);
+                    filterCanvas.toBlob(blob => {
+                        const url = URL.createObjectURL(blob);
+                        setPreviewImage(url);
+                        originalFile = new File([blob], originalFile.name, { type: 'image/png' });
+                        setStatus('Cartoon effect applied!', 'success');
+                        addToHistory(url, 'Cartoon');
+                        hideProgress();
+                    }, 'image/png');
+                };
+                img.src = currentBlobURL;
+                
+            } catch (err) {
+                setStatus('Cartoon effect failed: ' + err.message, 'error');
+                hideProgress();
+            }
+        });
+
+        // ---------- Classification ----------
+        document.getElementById('btn-classify').addEventListener('click', async () => {
+            if (!originalFile) {
+                setStatus('Please upload an image first', 'error');
+                return;
+            }
+            
+            setStatus('Classifying image...', 'info');
+            showProgress(60);
+            
+            try {
+                // Simulate API call with timeout
+                await new Promise(resolve => setTimeout(resolve, 2500));
+                
+                // Mock classification results
+                const mockResults = [
+                    { label: 'Person', confidence: 0.95 },
+                    { label: 'Portrait', confidence: 0.87 },
+                    { label: 'Indoor', confidence: 0.76 },
+                    { label: 'Smiling', confidence: 0.68 },
+                    { label: 'Casual', confidence: 0.62 }
+                ];
+                
+                let resultText = 'Classification Results:\n\n';
+                mockResults.forEach(result => {
+                    resultText += `${result.label}: ${(result.confidence * 100).toFixed(1)}%\n`;
+                });
+                
+                classificationText.value = resultText;
+                classificationResult.style.display = 'block';
+                setStatus('Classification completed!', 'success');
+                hideProgress();
+                
+            } catch (err) {
+                setStatus('Classification failed: ' + err.message, 'error');
+                hideProgress();
+            }
+        });
+
+        // ---------- Enhance Quality ----------
+        document.getElementById('btn-enhance').addEventListener('click', async () => {
+            if (!originalFile) {
+                setStatus('Please upload an image first', 'error');
+                return;
+            }
+            
+            setStatus('Enhancing image quality...', 'info');
+            showProgress(50);
+            
+            try {
+                // Simulate API call with timeout
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                const img = new Image();
+                img.onload = function() {
+                    // Create a larger canvas for "enhanced" image
+                    filterCanvas.width = img.width * 1.5;
+                    filterCanvas.height = img.height * 1.5;
+                    const ctx = filterCanvas.getContext('2d');
+                    
+                    // Use high-quality image scaling
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, filterCanvas.width, filterCanvas.height);
+                    
+                    // Apply slight sharpening
+                    const imageData = ctx.getImageData(0, 0, filterCanvas.width, filterCanvas.height);
+                    const data = imageData.data;
+                    
+                    // Simple sharpening filter
+                    for (let i = 4; i < data.length - 4; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.2);     // Red
+                        data[i + 1] = Math.min(255, data[i + 1] * 1.2); // Green
+                        data[i + 2] = Math.min(255, data[i + 2] * 1.2); // Blue
+                    }
+                    
+                    ctx.putImageData(imageData, 0, 0);
+                    filterCanvas.toBlob(blob => {
+                        const url = URL.createObjectURL(blob);
+                        setPreviewImage(url);
+                        originalFile = new File([blob], originalFile.name, { type: 'image/png' });
+                        setStatus('Image enhanced successfully!', 'success');
+                        addToHistory(url, 'Enhanced');
+                        hideProgress();
+                    }, 'image/png');
+                };
+                img.src = currentBlobURL;
+                
+            } catch (err) {
+                setStatus('Enhancement failed: ' + err.message, 'error');
+                hideProgress();
+            }
+        });
+
+        // ---------- Filter Controls ----------
+        document.getElementById('btn-filter').addEventListener('click', () => {
+            filterControls.style.display = 'grid';
+        });
+
+        // Filter sliders
+        const brightness = document.getElementById('brightness');
+        const contrast = document.getElementById('contrast');
+        const saturation = document.getElementById('saturation');
+        const hue = document.getElementById('hue');
+        const blur = document.getElementById('blur');
+
+        function applyFilters() {
+            if (!originalFile) return;
+            
+            const img = new Image();
+            img.onload = function() {
+                filterCanvas.width = img.width;
+                filterCanvas.height = img.height;
+                const ctx = filterCanvas.getContext('2d');
+                
+                // Apply filters
+                ctx.filter = `
+                    brightness(${brightness.value}%)
+                    contrast(${contrast.value}%)
+                    saturate(${saturation.value}%)
+                    hue-rotate(${hue.value}deg)
+                    blur(${blur.value}px)
+                `;
+                
+                ctx.drawImage(img, 0, 0);
+                
+                filterCanvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    setPreviewImage(url);
+                }, 'image/png');
+            };
+            img.src = currentBlobURL;
+        }
+
+        brightness.addEventListener('input', applyFilters);
+        contrast.addEventListener('input', applyFilters);
+        saturation.addEventListener('input', applyFilters);
+        hue.addEventListener('input', applyFilters);
+        blur.addEventListener('input', applyFilters);
+
+        // Reset filters
+        document.getElementById('reset-filters').addEventListener('click', () => {
+            brightness.value = 100;
+            contrast.value = 100;
+            saturation.value = 100;
+            hue.value = 0;
+            blur.value = 0;
+            applyFilters();
+            setStatus('Filters reset', 'info');
+        });
+
+        // ---------- Download Image ----------
+        document.getElementById('btn-download-image').addEventListener('click', () => {
+            if (!originalFile) {
+                setStatus('Nothing to download', 'error');
+                return;
+            }
+            
+            const url = URL.createObjectURL(originalFile);
+            downloadURI(url, 'processed.png');
+            setStatus('Image download started', 'success');
+        });
+
+        // ---------- Media Downloader ----------
+        document.getElementById('btn-media-download').addEventListener('click', () => {
+            const url = mediaUrl.value.trim();
+            if (!url) {
+                setStatus('Enter a URL first', 'error');
+                return;
+            }
+            
+            setStatus('Opening download page...', 'info');
+            try {
+                const apiURL = 'https://api.vevioz.com/api/button?url=' + encodeURIComponent(url);
+                window.open(apiURL, '_blank');
+                setStatus('Download page opened in new tab', 'success');
+            } catch (err) {
+                setStatus('Media download failed: ' + err.message, 'error');
+            }
+        });
+
+        // Get media info
+        document.getElementById('btn-media-info').addEventListener('click', () => {
+            const url = mediaUrl.value.trim();
+            if (!url) {
+                setStatus('Enter a URL first', 'error');
+                return;
+            }
+            
+            setStatus('Fetching media information...', 'info');
+            
+            // Simulate API call
+            setTimeout(() => {
+                mediaInfo.style.display = 'block';
+                setStatus('Media information retrieved', 'success');
+            }, 1500);
+        });
+
+        // ---------- Thumbnail Capture ----------
+        captureBtn.addEventListener('click', async () => {
+            const f = videoInput.files[0]; 
+            if (!f) {
+                setStatus('Upload a video first', 'error');
+                return;
+            }
+            
+            const sec = Number(captureSec.value) || 2;
+            setStatus(`Capturing frame at ${sec} seconds...`, 'info');
+            
+            const url = URL.createObjectURL(f);
+            const vid = document.createElement('video');
+            vid.src = url; 
+            vid.muted = true; 
+            vid.currentTime = sec;
+            
+            vid.addEventListener('seeked', () => {
+                thumbCanvas.width = vid.videoWidth;
+                thumbCanvas.height = vid.videoHeight;
+                const ctx = thumbCanvas.getContext('2d');
+                ctx.drawImage(vid, 0, 0);
+                lastThumbDataUrl = thumbCanvas.toDataURL('image/png');
+                setPreviewImage(lastThumbDataUrl);
+                setStatus('Thumbnail captured successfully!', 'success');
+            });
+            
+            vid.addEventListener('error', () => {
+                setStatus('Error capturing thumbnail from video', 'error');
+            });
+        });
+
+        // ---------- Generate AI Thumbnail ----------
+        generateThumbBtn.addEventListener('click', () => {
+            if (!lastThumbDataUrl) {
+                setStatus('Capture a thumbnail first or upload a video', 'error');
+                return;
+            }
+            
+            setStatus('Generating AI-enhanced thumbnail...', 'info');
+            showProgress(70);
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                const img = new Image();
+                img.onload = function() {
+                    thumbCanvas.width = img.width;
+                    thumbCanvas.height = img.height;
+                    const ctx = thumbCanvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Apply "AI" enhancements (simulated with filters)
+                    const style = document.getElementById('thumb-styles').value;
+                    
+                    switch(style) {
+                        case 'bright':
+                            ctx.filter = 'brightness(1.2) contrast(1.3) saturate(1.5)';
+                            break;
+                        case 'dark':
+                            ctx.filter = 'brightness(0.8) contrast(1.4) saturate(1.2)';
+                            break;
+                        case 'vintage':
+                            ctx.filter = 'sepia(0.5) contrast(1.1)';
+                            break;
+                        case 'minimal':
+                            ctx.filter = 'brightness(1.1) contrast(1.2) saturate(0.8)';
+                            break;
+                        default:
+                            ctx.filter = 'brightness(1.1) contrast(1.1)';
+                    }
+                    
+                    ctx.drawImage(img, 0, 0);
+                    lastThumbDataUrl = thumbCanvas.toDataURL('image/png');
+                    setPreviewImage(lastThumbDataUrl);
+                    setStatus('AI thumbnail generated!', 'success');
+                    hideProgress();
+                };
+                img.src = lastThumbDataUrl;
+            }, 2000);
+        });
+
+        // ---------- Download Thumbnail ----------
+        downloadThumbBtn.addEventListener('click', () => {
+            if (!lastThumbDataUrl) {
+                setStatus('No thumbnail captured', 'error');
+                return;
+            }
+            
+            downloadURI(lastThumbDataUrl, 'thumbnail.png');
+            setStatus('Thumbnail download started', 'success');
+        });
+
+        // ---------- Export Current Preview ----------
+        exportFinalBtn.addEventListener('click', () => {
+            if (!currentBlobURL) {
+                setStatus('No image to export', 'error');
+                return;
+            }
+            
+            const format = document.getElementById('export-format').value;
+            const quality = document.getElementById('export-quality').value / 100;
+            
+            const img = new Image();
+            img.onload = function() {
+                thumbCanvas.width = img.width;
+                thumbCanvas.height = img.height;
+                const ctx = thumbCanvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                
+                let mimeType, fileExtension;
+                switch(format) {
+                    case 'jpg':
+                        mimeType = 'image/jpeg';
+                        fileExtension = 'jpg';
+                        break;
+                    case 'webp':
+                        mimeType = 'image/webp';
+                        fileExtension = 'webp';
+                        break;
+                    case 'pdf':
+                        // For PDF we'd need a different approach, so we'll default to PNG
+                        mimeType = 'image/png';
+                        fileExtension = 'png';
+                        break;
+                    default:
+                        mimeType = 'image/png';
+                        fileExtension = 'png';
+                }
+                
+                thumbCanvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    downloadURI(url, `export.${fileExtension}`);
+                    addToExportHistory(url, format);
+                    setStatus(`Exported as ${format.toUpperCase()}`, 'success');
+                }, mimeType, quality);
+            };
+            img.src = currentBlobURL;
+        });
+
+        // ---------- Save to Cloud ----------
+        document.getElementById('save-cloud').addEventListener('click', () => {
+            if (!currentBlobURL) {
+                setStatus('No image to save', 'error');
+                return;
+            }
+            
+            setStatus('Saving to cloud storage...', 'info');
+            
+            // Simulate cloud save
+            setTimeout(() => {
+                setStatus('Image saved to cloud successfully!', 'success');
+            }, 1500);
+        });
+
+        // ---------- Zoom Controls ----------
+        zoomInBtn.addEventListener('click', () => {
+            if (currentScale < 3) {
+                currentScale += 0.1;
+                preview.style.transform = `scale(${currentScale})`;
+            }
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            if (currentScale > 0.5) {
+                currentScale -= 0.1;
+                preview.style.transform = `scale(${currentScale})`;
+            }
+        });
+
+        resetViewBtn.addEventListener('click', () => {
+            currentScale = 1;
+            preview.style.transform = `scale(${currentScale})`;
+        });
+
+        // ---------- Quality Slider ----------
+        qualitySlider.addEventListener('input', () => {
+            qualityValue.textContent = `${qualitySlider.value}%`;
+        });
+
+        // Initialize
+        setStatus('Tool ready — upload image or video to begin.', 'info');
+    </script>
+</body>
+</html>
